@@ -14,12 +14,17 @@ npm run preview   # preview production build
 
 ## Architecture
 
-Single-page React app (Vite + React 19). All application logic lives in `src/App.jsx` — there are no sub-components or routing. State is managed entirely with `useState`; there is no global state library.
+Single-page React app (Vite + React 19). State is managed entirely with `useState`; there is no global state library or routing.
 
-**Known bug:** `amount` is stored as a string (from the input), so `totalIncome` and `totalExpenses` use string concatenation instead of numeric addition. The fix is to parse `amount` to a number before storing or reducing.
+**Component structure:**
 
-**Key data shape:** each transaction is `{ id, description, amount, type ("income"|"expense"), category, date }`.
+- `App` — holds the `transactions` array in state and passes it down. The only write operation is `handleAdd`, passed to `TransactionForm` as `onAdd`.
+- `Summary` — receives `transactions`, computes `totalIncome`, `totalExpenses`, and `balance` internally.
+- `TransactionForm` — owns its own form field state; calls `onAdd(transaction)` on submit.
+- `TransactionList` — owns filter state (`filterType`, `filterCategory`); receives `transactions` as a prop.
 
-Styles are in `src/App.css` (flat, no CSS modules or utility framework). The `.delete-btn` class exists in CSS but the delete button is not yet rendered in the JSX — a placeholder for a future feature.
+**Key data shape:** each transaction is `{ id, description, amount (number), type ("income"|"expense"), category, date }`.
 
-This project is intentionally incomplete (a course starter): it has the bug above, minimal UI polish, and no delete functionality. These are meant to be fixed as course exercises.
+The `categories` constant is duplicated in `TransactionForm` and `TransactionList` — a candidate for extraction to a shared file.
+
+Styles are in `src/App.css` (flat, no CSS modules or utility framework). The `.delete-btn` class exists in CSS but delete functionality is not yet implemented — a placeholder for a future course exercise.
