@@ -1,4 +1,4 @@
-extract child compfunction Summary({ transactions }) {
+function Summary({ transactions }) {
   const totalIncome = transactions
     .filter(t => t.type === "income")
     .reduce((sum, t) => sum + t.amount, 0);
